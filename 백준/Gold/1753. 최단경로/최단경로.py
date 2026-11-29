@@ -3,44 +3,37 @@ import sys
 
 input = sys.stdin.readline
 
-def solution():
+V, E = map(int, input().split())
+INF = 1000_000_000
 
-    V, E = map(int, input().split())
-    adj = [[] for _ in range(V+1)]
+s = int(input())
 
-    # 시작점
-    s = int(input())
+# 0행과 0열은 안씀; padding
+adj = [[] for _ in range(V + 1)]
 
-    for _ in range(E):
-        u, v, w = map(int, input().split())
-        adj[u].append((v, w))
+# u, v, w
+for _ in range(E):
+    u, v, w = map(int, input().split())
+    adj[u].append((v, w))
 
-    s_dist = [float("inf")] * (V+1)
-    s_dist[s] = 0
+dist = [INF for _ in range(V + 1)]
+dist[s] = 0
 
-    pq = [(0, s)]
+q = [(0, s)]
 
-    while pq:
-        dist, u = heapq.heappop(pq)
-        
-        # 최단거리 갱신이 아니면 버리기
-        if dist > s_dist[u]:
-            continue
+while q:
+    # extract-min
+    cur_dist, u = heapq.heappop(q)
 
-        for v, w in adj[u]:
-            n_dist = dist + w
-            # 기존 거리보다 짧다면
-            if n_dist < s_dist[v]:
-                s_dist[v] = n_dist
-                heapq.heappush(pq, (n_dist, v))
-    
-    for i in range(1, V+1):
-        if s_dist[i] == float("inf"):
-            print("INF")
-        else:
-            print(s_dist[i])
+    # relax
+    for v, w in adj[u]:
+        alt = cur_dist + w
+        if alt < dist[v]:
+            dist[v] = alt
+            heapq.heappush(q, (dist[v], v))
 
-
-if __name__ == "__main__":
-    solution()
-
+for i in range(1, V + 1):
+    if dist[i] == INF:
+        print("INF")
+    else:
+        print(dist[i])
