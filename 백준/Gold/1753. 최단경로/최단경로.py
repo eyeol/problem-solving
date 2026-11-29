@@ -24,6 +24,8 @@ q = [(0, s)]
 while q:
     # extract-min
     cur_dist, u = heapq.heappop(q)
+    if cur_dist > dist[u]:
+        continue
 
     # relax
     for v, w in adj[u]:
