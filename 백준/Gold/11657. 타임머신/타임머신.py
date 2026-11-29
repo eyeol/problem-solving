@@ -1,4 +1,3 @@
-import heapq
 import sys
 
 input = sys.stdin.readline
@@ -21,6 +20,7 @@ dist[s] = 0
 
 ## V-1 loop
 for _ in range(N - 1):
+    updated = False
     # 모든 간선
     for u in range(1, N + 1):  # 1 to N
         for v, w in adj[u]:
@@ -28,6 +28,10 @@ for _ in range(N - 1):
             alt = dist[u] + w
             if alt < dist[v]:
                 dist[v] = alt
+                updated = True
+    # 갱신이 없으면 조기 종료
+    if not updated:
+        break
 
 # negative cycle 검사
 neg_cycle = False
@@ -35,15 +39,15 @@ for u in range(1, N + 1):  # 1 to N
     for v, w in adj[u]:
         if dist[v] > dist[u] + w:
             neg_cycle = True
+            break
+    if neg_cycle:
+        break
 
 if neg_cycle:
     print(-1)
 else:
-    if N == 1:
-        print(0)
-    else:
-        for i in range(2, N + 1):  # 2 to N
-            if dist[i] == INF:
-                print(-1)
-            else:
-                print(dist[i])
+    for i in range(2, N + 1):  # 2 to N
+        if dist[i] == INF:
+            print(-1)
+        else:
+            print(dist[i])
